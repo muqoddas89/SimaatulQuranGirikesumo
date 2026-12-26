@@ -34,12 +34,31 @@ function normalize(raw){
   return {updatedAt:String(raw.updatedAt||''),rts,donations};
 }
 function dateFormat(s){const d=new Date(`${s}T12:00:00+07:00`);return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Jakarta'}).format(d)}
+// Ringkasan uang terverifikasi, terpisah dari jumlah dus air mineral.
+function initTotalDana(){
+  const style=document.createElement('style');
+  style.textContent=`
+    .total-dana{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:22px 28px;margin-bottom:18px;border-radius:17px;border-bottom:3px solid var(--gold);background:linear-gradient(110deg,var(--deep),var(--forest));color:white;box-shadow:var(--shadow)}
+    .total-dana h3{font-weight:800;line-height:1.3;font-family:inherit;font-size:19px;color:white;margin:0 0 4px}
+    .total-dana span{font-size:14px;color:#e5f3df}
+    .total-dana strong{font:700 clamp(26px,3.4vw,42px)/1.25 'Playfair Display',Georgia,serif;color:#ffedb9;overflow-wrap:anywhere}
+    @media(max-width:640px){.total-dana{padding:18px;gap:9px;margin-bottom:12px;flex-direction:column;align-items:flex-start}.total-dana strong{font-size:clamp(23px,7vw,32px)}}
+  `;
+  document.head.appendChild(style);
+  document.querySelector('#ringkasan .summary-grid').insertAdjacentHTML('beforebegin',`
+    <article class="total-dana">
+      <div><h3>Total Donasi Uang</h3><span>Aghniya (Umum) + Warga per RT</span></div>
+      <strong id="totalDana" aria-live="polite" aria-atomic="true">—</strong>
+    </article>`);
+}
 function render(){
   const all=state.data.donations;
   const sum=type=>all.filter(d=>d.type===type).reduce((a,d)=>a+d.amount,0);
-  $('totalAghniya').textContent=rupiah(sum('aghniya'));
+  const aghniya=sum('aghniya'), warga=sum('warga');
+  $('totalDana').textContent=state.data===EMPTY?'—':rupiah(aghniya+warga);
+  $('totalAghniya').textContent=rupiah(aghniya);
   $('totalAir').textContent=number(all.filter(d=>d.type==='air'&&isDus(d.unit)).reduce((a,d)=>a+d.amount,0))+' Dus';
-  $('totalWarga').textContent=rupiah(sum('warga'));
+  $('totalWarga').textContent=rupiah(warga);
   $('totalRT').textContent=number(new Set(all.filter(d=>d.type==='warga').map(d=>`${d.rw}|${d.rt}`)).size)+' RT';
   const entries=new Map(state.data.rts.map(r=>[`${r.rw}|${r.rt}`,r]));
   all.filter(d=>d.type==='warga').forEach(d=>{const key=`${d.rw}|${d.rt}`;if(!entries.has(key))entries.set(key,{rw:d.rw,rt:d.rt,name:''})});
@@ -98,4 +117,5 @@ function init(){
   $('prevBtn').addEventListener('click',()=>{state.page--;renderTable()});$('nextBtn').addEventListener('click',()=>{state.page++;renderTable()});$('downloadCsv').addEventListener('click',exportCsv);
   render();refresh();if(cfg.apiUrl&&Number(cfg.refreshMs)>0)setInterval(refresh,Math.max(30000,Number(cfg.refreshMs)));
 }
+initTotalDana();
 init();
