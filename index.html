@@ -16,8 +16,17 @@
     .total-dana strong{font:700 clamp(26px,3.4vw,42px)/1.25 'Playfair Display',Georgia,serif;color:#ffedb9;overflow-wrap:anywhere}
     @media(max-width:640px){.total-dana{padding:18px;gap:9px;margin-bottom:12px;flex-direction:column;align-items:flex-start}.total-dana strong{font-size:clamp(23px,7vw,32px)}}
   
+    #rwGrid{align-items:start}
+    #rwGrid .rw-heading span{font-size:15px}
+    @media(min-width:1050px){
+      #rwGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+      #rwGrid .rw-group{grid-column:span 2}
+      #rwGrid .rw-total-only{grid-column:span 3}
+      #rwGrid .rw-total-only:first-child{grid-column:1/-1}
+    }
+    @media(max-width:1049px){#rwGrid{grid-template-columns:1fr;gap:14px}}
   </style>
-  <script src="app.js?v=20261226-3" defer></script>
+  <script src="app.js?v=20261226-4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
@@ -68,7 +77,7 @@
         <article class="summary-card"><div class="sum-icon">⌂</div><div><p>Donasi Warga per RT</p><strong id="totalWarga">Rp 0</strong><small><span id="totalRT">0 RT</span> berpartisipasi dari 6 RW</small></div></article>
       </div>
     </section>
-    <section id="per-rt" class="section shell rt-section"><div class="section-heading"><div><div class="section-kicker">PARTISIPASI 6 RW DESA BANYUMENENG</div><h2>Donasi Warga per RW dan RT</h2><p>Rekap kontribusi uang warga per RT, dikelompokkan berdasarkan RW 01 sampai RW 06. RT mengikuti data asli panitia.</p></div></div><div id="rwGrid" class="rw-grid"></div></section>
+    <section id="per-rt" class="section shell rt-section"><div class="section-heading"><div><div class="section-kicker">PARTISIPASI 6 RW DESA BANYUMENENG</div><h2>Donasi Warga per RW dan RT</h2><p>Total donasi setiap RW beserta rincian per RT untuk RW 02, RW 03, dan RW 04.</p></div></div><div id="rwGrid" class="rw-grid"></div></section>
     <section id="rincian" class="section detail-section"><div class="shell"><div class="section-heading"><div><div class="section-kicker">TERBUKA & TERDATA</div><h2>Riwayat Donasi</h2><p>Telusuri donasi aghniya, air mineral, dan warga berdasarkan RW/RT.</p></div><button class="btn btn-light" id="downloadCsv" type="button">↓ Unduh CSV</button></div>
       <div class="table-panel"><div class="filters"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Cari nama donatur atau RT…" aria-label="Cari donasi"></label><label class="filter-wrap">Kategori<select id="categoryFilter"><option value="all">Semua kategori</option><option value="aghniya">Aghniya (Umum)</option><option value="air">Air Mineral</option><option value="warga">Donasi Warga per RT</option></select></label><label class="filter-wrap">RW<select id="rwFilter"><option value="all">Semua RW</option></select></label><label class="filter-wrap">RT<select id="rtFilter"><option value="all">Semua RT</option></select></label></div><div class="table-scroll"><table><thead><tr><th>Tanggal</th><th>Donatur</th><th>RW / RT</th><th>Kategori</th><th class="align-right">Jumlah</th></tr></thead><tbody id="donationRows"><tr><td colspan="5" class="empty-cell">Memuat data…</td></tr></tbody></table></div><div class="table-bottom"><span id="resultCount">0 transaksi</span><div class="pagination"><button id="prevBtn" type="button" aria-label="Halaman sebelumnya">←</button><span id="pageInfo">1 / 1</span><button id="nextBtn" type="button" aria-label="Halaman berikutnya">→</button></div></div></div>
       </div></section>

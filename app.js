@@ -35,6 +35,7 @@ function normalize(raw){
 }
 function dateFormat(s){const d=new Date(`${s}T12:00:00+07:00`);return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Jakarta'}).format(d)}
 // Ringkasan uang terverifikasi, terpisah dari jumlah dus air mineral.
+const RW_TOTAL_ONLY = new Set(['RW 01','RW 05','RW 06']);
 function render(){
   const all=state.data.donations;
   const sum=type=>all.filter(d=>d.type===type).reduce((a,d)=>a+d.amount,0);
@@ -49,9 +50,11 @@ function render(){
   all.filter(d=>d.type==='warga').forEach(d=>{const key=`${d.rw}|${d.rt}`;if(!entries.has(key))entries.set(key,{rw:d.rw,rt:d.rt,name:''})});
   $('rwGrid').innerHTML=Array.from({length:6},(_,i)=>{
     const rw=`RW ${String(i+1).padStart(2,'0')}`;
-    const items=[...entries.values()].filter(r=>r.rw===rw).sort((a,b)=>a.rt.localeCompare(b.rt,'id',{numeric:true}));
     const total=all.filter(d=>d.type==='warga'&&d.rw===rw).reduce((s,d)=>s+d.amount,0);
-    return `<article class="rw-group"><div class="rw-heading"><strong>${rw}</strong><span>${rupiah(total)}</span></div>${items.length?`<div class="rw-entries">${items.map(r=>{const amount=all.filter(d=>d.type==='warga'&&d.rw===rw&&d.rt===r.rt).reduce((s,d)=>s+d.amount,0);return `<div class="rt-entry"><span>${safe(r.rt)}${r.name?` <small>${safe(r.name)}</small>`:''}</span><strong>${rupiah(amount)}</strong></div>`}).join('')}</div>`:'<div class="rw-empty">Daftar RT belum diisi pada MASTER_RT.</div>'}</article>`;
+    const heading=`<div class="rw-heading"><strong>${rw}</strong><span>${rupiah(total)}</span></div>`;
+    if(RW_TOTAL_ONLY.has(rw)) return `<article class="rw-group rw-total-only">${heading}</article>`;
+    const items=[...entries.values()].filter(r=>r.rw===rw).sort((a,b)=>a.rt.localeCompare(b.rt,'id',{numeric:true}));
+    return `<article class="rw-group">${heading}${items.length?`<div class="rw-entries">${items.map(r=>{const amount=all.filter(d=>d.type==='warga'&&d.rw===rw&&d.rt===r.rt).reduce((s,d)=>s+d.amount,0);return `<div class="rt-entry"><span>${safe(r.rt)}${r.name?` <small>${safe(r.name)}</small>`:''}</span><strong>${rupiah(amount)}</strong></div>`}).join('')}</div>`:'<div class="rw-empty">Daftar RT belum diisi pada MASTER_RT.</div>'}</article>`;
   }).join('');
   const rwFilter=$('rwFilter'),rtFilter=$('rtFilter');
   const prevRW=rwFilter.value;
