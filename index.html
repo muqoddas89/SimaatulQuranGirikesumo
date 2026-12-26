@@ -9,7 +9,15 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js"></script>
-  <script src="app.js" defer></script>
+  <style>
+    .total-dana{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:22px 28px;margin-bottom:18px;border-radius:17px;border-bottom:3px solid var(--gold);background:linear-gradient(110deg,var(--deep),var(--forest));color:white;box-shadow:var(--shadow)}
+    .total-dana h3{font-weight:800;line-height:1.3;font-family:inherit;font-size:19px;color:white;margin:0 0 4px}
+    .total-dana span{font-size:14px;color:#e5f3df}
+    .total-dana strong{font:700 clamp(26px,3.4vw,42px)/1.25 'Playfair Display',Georgia,serif;color:#ffedb9;overflow-wrap:anywhere}
+    @media(max-width:640px){.total-dana{padding:18px;gap:9px;margin-bottom:12px;flex-direction:column;align-items:flex-start}.total-dana strong{font-size:clamp(23px,7vw,32px)}}
+  
+  </style>
+  <script src="app.js?v=20261226-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
@@ -49,6 +57,11 @@
     <section class="status-bar shell" aria-live="polite"><div><span class="status-dot"></span><strong id="dataStatus">Menghubungkan database donasi…</strong><span class="status-separator">·</span><span id="updateText">—</span></div><span id="demoLabel" class="demo-pill" hidden>KONEKSI BELUM AKTIF</span></section>
     <section id="ringkasan" class="section shell overview">
       <div class="section-kicker">LAPORAN DONASI</div><div class="section-heading"><div><h2>Ringkasan Perolehan</h2><p>Rekap donasi yang telah diverifikasi oleh panitia.</p></div></div>
+
+    <article class="total-dana">
+      <div><h3>Total Seluruh Donasi Uang</h3><span>Aghniya (Umum) + Warga per RT</span></div>
+      <strong id="totalDana" aria-live="polite" aria-atomic="true">Memuat…</strong>
+    </article>
       <div class="summary-grid">
         <article class="summary-card"><div class="sum-icon">✧</div><div><p>Donasi Aghniya (Umum)</p><strong id="totalAghniya">Rp 0</strong><small>Donasi dana umum / aghniya</small></div></article>
         <article class="summary-card"><div class="sum-icon">♧</div><div><p>Donasi Air Mineral</p><strong id="totalAir">0 Dus</strong><small>Jumlah dus terverifikasi</small></div></article>
